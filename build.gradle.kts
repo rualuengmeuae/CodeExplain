@@ -31,6 +31,10 @@ repositories {
 
 // Dependencies are managed with Gradle version catalog - read more: https://docs.gradle.org/current/userguide/platforms.html#sub:version-catalog
 dependencies {
+    implementation(libs.langchain4j)
+    implementation(libs.langchain4j.vertex.ai.gemini)
+    implementation(libs.flexmark.all)
+    implementation(libs.slf4j.simple)
     testImplementation(libs.junit)
     testImplementation(libs.opentest4j)
 
