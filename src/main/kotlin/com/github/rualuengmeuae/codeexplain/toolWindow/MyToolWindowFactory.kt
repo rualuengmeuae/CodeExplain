@@ -83,9 +83,11 @@ class CodeExplainToolWindow(private val project: Project) {
             override fun actionPerformed(e: ActionEvent?) {
                 responsePane.text = "<html><body>Thinking...</body></html>"
                 val userInput = userInputArea.text
-                GlobalScope.launch(Dispatchers.Swing) {
+                GlobalScope.launch(Dispatchers.IO) {
                     val response = llmService.explainCode(userInput)
-                    responsePane.text = markdownRenderer.render(response)
+                    launch(Dispatchers.Swing) {
+                        responsePane.text = markdownRenderer.render(response)
+                    }
                 }
             }
         })

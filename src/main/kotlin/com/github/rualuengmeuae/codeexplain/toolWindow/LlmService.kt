@@ -30,7 +30,7 @@ class LlmService(private val project: Project) {
     private fun createChatModel(settings: LlmSettings): ChatLanguageModel {
         return OllamaChatModel.builder()
             .baseUrl(settings.baseUrl)
-            .modelName("codellama")
+            .modelName(settings.modelName)
             .build()
     }
 }
