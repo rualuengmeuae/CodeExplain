@@ -2,7 +2,7 @@ package com.github.rualuengmeuae.codeexplain.toolWindow
 
 import com.intellij.openapi.project.Project
 import dev.langchain4j.model.chat.ChatLanguageModel
-import dev.langchain4j.model.vertexai.VertexAiGeminiChatModel
+import dev.langchain4j.model.ollama.OllamaChatModel
 import dev.langchain4j.service.AiServices
 import dev.langchain4j.service.UserMessage
 
@@ -28,10 +28,9 @@ class LlmService(private val project: Project) {
     }
 
     private fun createChatModel(settings: LlmSettings): ChatLanguageModel {
-        return VertexAiGeminiChatModel.builder()
+        return OllamaChatModel.builder()
             .baseUrl(settings.baseUrl)
-            .apiKey(settings.apiKey)
-            .modelName("gemini-1.5-flash")
+            .modelName("codellama")
             .build()
     }
 }

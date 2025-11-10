@@ -16,7 +16,7 @@ version = providers.gradleProperty("pluginVersion").get()
 
 // Set the JVM language level used to build the project.
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
 }
 
 // Configure project's dependencies
@@ -33,8 +33,11 @@ repositories {
 dependencies {
     implementation(libs.langchain4j)
     implementation(libs.langchain4j.vertex.ai.gemini)
+    implementation(libs.langchain4j.vertex.ai)
+    implementation(libs.langchain4j.ollama)
     implementation(libs.flexmark.all)
     implementation(libs.slf4j.simple)
+    implementation(libs.kotlinx.coroutines.swing)
     testImplementation(libs.junit)
     testImplementation(libs.opentest4j)
 

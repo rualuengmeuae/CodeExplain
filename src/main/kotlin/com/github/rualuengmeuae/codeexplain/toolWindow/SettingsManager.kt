@@ -4,7 +4,10 @@ import com.intellij.openapi.project.Project
 import java.io.File
 import java.io.IOException
 
-data class LlmSettings(val baseUrl: String = "http://localhost:8080", val apiKey: String = "your-api-key")
+data class LlmSettings(
+    val baseUrl: String = "http://localhost:11434",
+    val apiKey: String = "your-api-key"
+)
 
 class SettingsManager(private val project: Project) {
 
